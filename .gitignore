@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.db
+*.sqlite3
+uploads/*
+!uploads/.gitkeep
+evidence/*
+!evidence/.gitkeep
+sample_videos/*.mp4
+sample_videos/*.avi
+model/weights/*.pt
+!model/weights/README.md

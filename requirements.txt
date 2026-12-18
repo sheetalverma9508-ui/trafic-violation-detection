@@ -1,0 +1,14 @@
+# Core Web Framework
+Flask>=3.0.0
+
+# Computer Vision & Image Processing
+opencv-python>=4.9.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# Real AI Object Detection (YOLOv8) & OCR (EasyOCR)
+ultralytics>=8.2.0
+easyocr>=1.7.1
+
+# Testing
+pytest>=8.0.0
