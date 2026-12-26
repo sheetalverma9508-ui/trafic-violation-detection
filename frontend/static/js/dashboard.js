@@ -61,7 +61,7 @@
     document.querySelectorAll(".page-section").forEach((sec) => {
       sec.classList.toggle("d-none", sec.id !== sectionId);
     });
-    document.querySelectorAll(".sidebar-nav .nav-item").forEach((link) => {
+    document.querySelectorAll(".sidebar-nav .nav-item, .mobile-bottom-nav .mobile-tab-btn").forEach((link) => {
       link.classList.toggle("active", link.getAttribute("data-target") === sectionId);
     });
     $("sidebar").classList.remove("is-open");
@@ -379,7 +379,7 @@
     $("openSidebarBtn").addEventListener("click", () => $("sidebar").classList.add("is-open"));
     $("closeSidebarBtn").addEventListener("click", () => $("sidebar").classList.remove("is-open"));
 
-    document.querySelectorAll(".sidebar-nav .nav-item").forEach((link) => {
+    document.querySelectorAll(".sidebar-nav .nav-item, .mobile-bottom-nav .mobile-tab-btn").forEach((link) => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
         switchSection(link.getAttribute("data-target"));
