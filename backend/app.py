@@ -1,7 +1,9 @@
 """Flask Backend API & Live MJPEG Camera Server for Traffic Violation Detection."""
 
 from datetime import datetime
+import os
 import pathlib
+import socket
 import threading
 import time
 import uuid
@@ -201,6 +203,23 @@ def create_app(
     @app.get("/api/health")
     def health():
         return jsonify({"ok": True, "service": "ai-traffic-violation-detection"})
+
+    @app.get("/api/server-info")
+    def server_info():
+        port = int(os.environ.get("PORT", "5000"))
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.connect(("8.8.8.8", 80))
+                lan_ip = s.getsockname()[0]
+        except Exception:
+            lan_ip = "127.0.0.1"
+        return jsonify(
+            {
+                "ok": True,
+                "local_url": f"http://127.0.0.1:{port}",
+                "lan_url": f"http://{lan_ip}:{port}",
+            }
+        )
 
     @app.get("/api/model-status")
     def model_status():

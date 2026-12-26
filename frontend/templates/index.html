@@ -70,6 +70,10 @@
         </div>
 
         <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-info btn-sm" id="phoneModeBtn" title="Open on Phone or View Phone Layout">
+            <i class="bi bi-phone"></i>
+            <span class="d-none d-sm-inline ms-1">Phone</span>
+          </button>
           <button class="btn btn-outline-secondary btn-sm" id="themeToggleBtn" title="Toggle Dark / Light Theme">
             <i class="bi bi-sun-fill" id="themeIcon"></i>
             <span class="d-none d-sm-inline ms-1" id="themeLabel">Light Mode</span>
@@ -375,6 +379,30 @@
       <i class="bi bi-cpu"></i><span>Models</span>
     </button>
   </nav>
+
+  <!-- Phone Access & Mobile Frame Modal -->
+  <div class="modal fade" id="phoneModeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-phone me-2 text-info"></i>Open on Your Phone</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted-custom mb-2">
+            Make sure your phone and PC are on the <strong>same Wi-Fi</strong>, then open this link in Chrome/Safari on your phone:
+          </p>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" id="phoneLanUrlInput" readonly value="http://127.0.0.1:5000" />
+            <button class="btn btn-primary" type="button" id="copyPhoneUrlBtn">Copy</button>
+          </div>
+          <p class="small text-muted-custom mb-0">
+            Tip: If your phone can't connect, allow <strong>Python</strong> through Windows Defender Firewall for Private Networks, or double-click <code>Start-Phone-Server.bat</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Evidence Lightbox Modal -->
   <div class="modal fade" id="evidenceModal" tabindex="-1" aria-hidden="true">

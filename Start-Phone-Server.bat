@@ -1,7 +1,13 @@
 @echo off
 title TrafficGuard AI - Phone & Desktop Server
+cd /d "%~dp0"
 echo.
-echo Starting TrafficGuard AI for Desktop and Phone (same Wi-Fi)...
+echo Starting TrafficGuard AI...
 echo.
-python "%~dp0run.py" --lan
+start "" "http://127.0.0.1:5000"
+if exist "C:\Users\sheetal\AppData\Local\Programs\Python\Python313\python.exe" (
+    "C:\Users\sheetal\AppData\Local\Programs\Python\Python313\python.exe" run.py
+) else (
+    python run.py
+)
 pause

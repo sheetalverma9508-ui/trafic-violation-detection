@@ -465,6 +465,30 @@
       refreshHistory();
       refreshDashboard();
     });
+
+    const phoneBtn = $("phoneModeBtn");
+    if (phoneBtn) {
+      phoneBtn.addEventListener("click", async () => {
+        try {
+          const res = await fetch("/api/server-info");
+          const info = await res.json();
+          if (info.lan_url) $("phoneLanUrlInput").value = info.lan_url;
+        } catch (err) {
+          console.error(err);
+        }
+        new bootstrap.Modal($("phoneModeModal")).show();
+      });
+    }
+
+    const copyPhoneBtn = $("copyPhoneUrlBtn");
+    if (copyPhoneBtn) {
+      copyPhoneBtn.addEventListener("click", () => {
+        const val = $("phoneLanUrlInput").value;
+        navigator.clipboard?.writeText(val);
+        copyPhoneBtn.textContent = "Copied!";
+        setTimeout(() => { copyPhoneBtn.textContent = "Copy"; }, 1800);
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
